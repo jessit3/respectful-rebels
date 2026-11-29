@@ -84,10 +84,19 @@ pre{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-rad
 .lvlbar{height:12px;background:#eee6de;border-radius:8px;overflow:hidden;margin:8px 0}.lvlbar i{display:block;height:100%;background:var(--pop)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* INTL Education site links (header + footer) */
+.ie-top{max-width:1100px;margin:0 auto;padding:10px 18px 0;display:flex;justify-content:flex-end}
+.ie-top a,.ie-foot a{color:#037A8C;font-weight:700;text-decoration:none}
+.ie-top a{font-size:13px;letter-spacing:.04em}
+.ie-top a:hover,.ie-foot a:hover{text-decoration:underline}
+.ie-foot{text-align:center;padding:28px 18px 36px;font-size:13px;color:#6b5a4e}
 </style>
 </head>
 <body>
+<div class="ie-top"><a href="https://go.intl.education/bio" target="_blank" rel="noopener">INTL Education ↗</a></div>
 <div class="wrap" id="app"></div>
+<footer class="ie-foot">Made by <a href="https://go.intl.education/bio" target="_blank" rel="noopener">INTL Education CIC</a> · <a href="https://go.intl.education/bio" target="_blank" rel="noopener">All our links</a></footer>
 <div aria-live="polite" class="sr" id="live"></div>
 <script>
 {
