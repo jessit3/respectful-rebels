@@ -77,12 +77,46 @@
     }
   }
 
+  // Share card: swap the quote + Copy button for a shareable picture (share-card.js)
+  var shareLoaded = false;
+  function loadShare() {
+    if (shareLoaded || window.RebelShare) return;
+    shareLoaded = true;
+    var s = document.createElement('script');
+    s.src = 'https://respectfulrebels.com/12-days/share-card.js';
+    s.onload = function () { apply(); };
+    document.head.appendChild(s);
+  }
+  function fixShare() {
+    var hs = document.querySelectorAll('h3');
+    for (var i = 0; i < hs.length; i++) {
+      if (hs[i].textContent.trim() !== 'Share card') continue;
+      var p = hs[i].nextElementSibling;
+      if (!p || p.getAttribute('data-ie-share')) continue;
+      var text = p.textContent.trim().replace(/^[“"]|[”"]$/g, '');
+      var m = /day-(\d+)/.exec(location.hash), n = m ? parseInt(m[1], 10) : 1;
+      var row = p.nextElementSibling;
+      if (row && row.querySelector('[data-a="copy"]')) row.parentNode.removeChild(row);
+      p.setAttribute('data-ie-share', '1');
+      p.className = 'small mute';
+      p.textContent = 'Tap the picture to open it full size, then save it and share it. It never shows the answer.';
+      var box = document.createElement('div');
+      box.className = 'rshare';
+      box.setAttribute('data-share-day', String(n));
+      box.setAttribute('data-share-text', text);
+      p.parentNode.insertBefore(box, p.nextSibling);
+    }
+    if (document.querySelector('[data-share-day]')) {
+      if (window.RebelShare) window.RebelShare.scan(); else loadShare();
+    }
+  }
+
   var obs, busy = false;
   function apply() {
     if (busy) return;
     busy = true;
     if (obs) obs.disconnect();
-    try { fixText(document.body); fixCountdown(); fixLinks(); } catch (e) {}
+    try { fixText(document.body); fixCountdown(); fixLinks(); fixShare(); } catch (e) {}
     if (obs) obs.observe(document.body, { childList: true, subtree: true, characterData: true });
     busy = false;
   }
