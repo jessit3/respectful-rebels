@@ -456,8 +456,7 @@
     var id=C.optin.formUrl.split('/').pop();
     var src=C.optin.formUrl+'?quest_result='+encodeURIComponent(r.name)+'&quest_results_link='+encodeURIComponent(link());
     if(!document.getElementById('fea-embed')){var sc=document.createElement('script');sc.id='fea-embed';sc.src=C.optin.embedJs;document.body.appendChild(sc);}
-    return '<iframe src="'+esc(src)+'" id="inline-'+esc(id)+'" data-layout="{\'id\':\'INLINE\'}" data-trigger-type="alwaysShow" data-activation-type="alwaysActivated" data-deactivation-type="neverDeactivate" data-form-id="'+esc(id)+'" title="Sign up to see their quest" style="width:100%;height:520px;border:none;border-radius:12px;margin-top:10px;background:#fff"></iframe>'+
-      '<p class="small" style="margin-top:6px"><a href="'+esc(C.app.privacyUrl||'#')+'" target="_blank" rel="noopener">'+esc(C.teaser.privacyText||'Privacy policy')+'</a></p>';
+    return '<iframe src="'+esc(src)+'" id="inline-'+esc(id)+'" data-layout="{\'id\':\'INLINE\'}" data-trigger-type="alwaysShow" data-activation-type="alwaysActivated" data-deactivation-type="neverDeactivate" data-form-id="'+esc(id)+'" title="Sign up to see their quest" style="width:100%;height:520px;border:none;border-radius:12px;margin-top:10px;background:#fff"></iframe>';
   }
   function teaser(){
     clearTimeout(state.timer);
